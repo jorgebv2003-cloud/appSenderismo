@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="rutasMaui.Vistas.InfoRutaPage"
+             Title="InfoRutaPage">
+
+    <ScrollView>
+        <VerticalStackLayout VerticalOptions="Start">
+            <Grid Style="{StaticResource AppBarStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="56" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="56" />
+                </Grid.ColumnDefinitions>
+
+                <ImageButton x:Name="BackButton"
+                     Source="{AppThemeBinding Light='back.png', Dark='back_light.png'}"
+                     Grid.Column="0"
+                     BackgroundColor="Transparent"
+                     Margin="14"
+                     Clicked="OnBackButtonClicked" />
+
+                <Label Text="RutasMaui"
+                       Grid.Column="1"
+                       FontSize="Title"
+                       TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+                    StrokeThickness="2"
+                    Margin="24,16,24,0">
+
+                <Grid BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceContainer}, Dark={StaticResource SurfaceContainerDark}}"
+                      Padding="16"
+                      ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+                      RowSpacing="12">
+                    <Label Text="ID:" Grid.Row="0" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Text="{Binding Id}" Grid.Row="0" Grid.Column="1" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    <Label Text="Nombre:" Grid.Row="1" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Text="{Binding Nombre}" Grid.Row="1" Grid.Column="1" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    <Label Text="Dificultad:" Grid.Row="2" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Grid Grid.Row="2" Grid.Column="1" ColumnDefinitions="Auto,*">
+                        <Ellipse Grid.Column="0"
+                                 WidthRequest="12"
+                                 HeightRequest="12"
+                                 Fill="{Binding Dificultad, Converter={StaticResource DificultadToColorConverter}}"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Dificultad}"
+                               Margin="8,0,0,0"
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    </Grid>
+
+                    <Label Text="Distancia:" Grid.Row="3" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Text="{Binding DistanciaKm, StringFormat='{}{0:F2} km'}" Grid.Row="3" Grid.Column="1" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    <Label Text="Desnivel:" Grid.Row="4" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Text="{Binding Desnivel, StringFormat='{}{0:F1} m'}" Grid.Row="4" Grid.Column="1" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    <Label Text="Provincia:" Grid.Row="5" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Text="{Binding Provincia}" Grid.Row="5" Grid.Column="1" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                    <Label Text="Circular:" Grid.Row="6" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <Label Grid.Row="6" Grid.Column="1" TextColor="{AppThemeBinding Light=Black, Dark=White}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding EsCircular}" Value="True">
+                                <Setter Property="Text" Value="Sí" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding EsCircular}" Value="False">
+                                <Setter Property="Text" Value="No" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+
+                    <Label Text="Etiquetas:" Grid.Row="7" Grid.Column="0" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+                    <ScrollView Grid.Row="7" Grid.Column="1" Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Etiquetas}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border StrokeShape="RoundRectangle 8"
+                                            StrokeThickness="1"
+                                            Padding="6,3"
+                                            Stroke="{StaticResource Primary}"
+                                            BackgroundColor="{StaticResource PrimaryContainer}">
+                                        <Label Text="{Binding .}" FontSize="Small" TextColor="{StaticResource Primary}" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </HorizontalStackLayout>
+                    </ScrollView>
+                </Grid>
+            </Border>
+
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+                    StrokeThickness="2"
+                    Margin="24,16,24,24">
+
+                <VerticalStackLayout Padding="16"
+                                     Spacing="16"
+                                     BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+
+                    <Label Text="Modificar Dificultad"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                           HorizontalOptions="Center" />
+
+                    <Picker x:Name="DificultadPicker"
+                            Title="Selecciona nueva dificultad"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Fill" />
+
+                    <Button Text="Guardar Cambio de Dificultad"
+                            Clicked="OnModificarDificultadClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White" />
+                    
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}" />
+                    
+                    <Label Text="Añadir Nueva Etiqueta"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                           HorizontalOptions="Center" />
+
+                    <Entry x:Name="NuevaEtiquetaEntry"
+                           Placeholder="Escribe una nueva etiqueta a añadir" />
+
+                    <Button Text="Añadir Etiqueta"
+                            Clicked="OnAddEtiquetaClicked"
+                            BackgroundColor="{StaticResource Success}"
+                            TextColor="White" />
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}" />
+                    
+                    <Label Text="Modificar Etiqueta Existente"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                           HorizontalOptions="Center" />
+                    
+                    <Picker x:Name="EtiquetasPickerModificar"
+                            Title="1. Etiqueta a modificar (existente)"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Fill" />
+
+                    <Entry x:Name="EtiquetaModificadaEntry"
+                           Placeholder="2. Nueva etiqueta" />
+
+                    <Button Text="Modificar Etiqueta"
+                            Clicked="OnModificarEtiquetaClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White" />
+
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}" />
+                    
+                    <Label Text="Eliminar Etiqueta"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                           HorizontalOptions="Center" />
+                    
+                    <Picker x:Name="EtiquetasPickerEliminar"
+                            Title="Selecciona etiqueta a eliminar"
+                            VerticalOptions="Center"
+                            HorizontalOptions="Fill" />
+
+                    <Button Text="Eliminar Etiqueta Seleccionada"
+                            Clicked="OnRemoveEtiquetaClicked"
+                            BackgroundColor="{StaticResource RemoveContainer}"
+                            TextColor="White" />
+
+                    <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}" />
+                    
+                    <Button Text="Eliminar Ruta"
+                            Clicked="OnEliminarRutaClicked"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource RemoveContainer}, Dark={StaticResource RemoveContainerDark}}"
+                            TextColor="White"
+                            FontAttributes="Bold" />
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView> 
+
+</ContentPage>

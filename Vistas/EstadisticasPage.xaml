@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="rutasMaui.Vistas.EstadisticasPage"
+             Title="EstadisticasPage">
+    <VerticalStackLayout VerticalOptions="Start">
+
+        <Grid Style="{StaticResource AppBarStyle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="56" />
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="56"/>
+            </Grid.ColumnDefinitions>
+
+            <Label Text="RutasMaui"
+                   Grid.Column="1"
+                   FontSize="Title"
+                   TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <Border StrokeShape="RoundRectangle 12"
+        Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+        StrokeThickness="2"
+        Margin="24,16,24,0">
+
+            <VerticalStackLayout Padding="16"
+                                 BackgroundColor="{AppThemeBinding Light={StaticResource PrimaryContainer}, Dark={StaticResource PrimaryContainerDark}}"
+                                 Spacing="12">
+                
+                <Grid HeightRequest="56">
+                    
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+
+                    <Label Text="Estadísticas de las rutas"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           Grid.Column="0"
+                           VerticalOptions="Center"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+                    <Image Source="{AppThemeBinding Light='stats_dark.png', Dark='stats_light.png' }"
+                           Margin="12"
+                           Grid.Column="1"/>
+                </Grid>
+
+                <Label FontSize="Small">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <!-- Texto fijo con un color -->
+                            <Span Text="Número de rutas: "
+                                  TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <!-- Valor del binding con otro color -->
+                            <Span Text="{Binding NumRutas, StringFormat='{0}'}"
+                                  TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label FontSize="Small">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <!-- Texto fijo con un color -->
+                            <Span Text="Distancia media: "
+                  TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <!-- Valor del binding con otro color -->
+                            <Span Text="{Binding DistanciaMedia, StringFormat='{0:F2}'}"
+                  TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label FontSize="Small">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <!-- Texto fijo con un color -->
+                            <Span Text="Ruta más larga: "
+  TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <!-- Valor del binding con otro color -->
+                            <Span Text="{Binding MasLarga.Nombre}"
+  TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label FontSize="Small">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <!-- Texto fijo con un color -->
+                            <Span Text="Ruta más corta: "
+TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <!-- Valor del binding con otro color -->
+                            <Span Text="{Binding MasCorta.Nombre}"
+TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label FontSize="Small">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <!-- Texto fijo con un color -->
+                            <Span Text="Ruta con mayor desnivel: "
+TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <!-- Valor del binding con otro color -->
+                            <Span Text="{Binding MayorDesnivel.Nombre}"
+TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label FontSize="Small">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <!-- Texto fijo con un color -->
+                            <Span Text="Ruta con menor desnivel: "
+TextColor="{AppThemeBinding Light=Black, Dark=White}" />
+
+                            <!-- Valor del binding con otro color -->
+                            <Span Text="{Binding MenorDesnivel.Nombre}"
+TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+
+
+
+
+
+
+            </VerticalStackLayout>
+        </Border>
+
+    </VerticalStackLayout>
+</ContentPage>

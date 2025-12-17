@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="rutasMaui.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vistas="clr-namespace:rutasMaui.Vistas"
+    Title="rutasMauiShell">
+
+    <!-- Barra inferior persistente -->
+    <TabBar>
+
+        <Tab Title="ListaRutas" Icon="route.png">
+            <ShellContent 
+                Title="ListaRutas"
+                ContentTemplate="{DataTemplate vistas:ListaRutasPage}" />
+        </Tab>
+
+        <Tab Title="Estadísticas" Icon="stats.png">
+            <ShellContent 
+                Title="Estadísticas"
+                ContentTemplate="{DataTemplate vistas:EstadisticasPage}" />
+        </Tab>
+
+        <Tab Title="Nueva Ruta" Icon="add.png">
+            <ShellContent 
+                Title="Nueva Ruta"
+                ContentTemplate="{DataTemplate vistas:NuevaRutaPage}" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>
+

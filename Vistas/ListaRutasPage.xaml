@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="rutasMaui.Vistas.ListaRutasPage"
+             Title="ListaRutasPage">
+
+    <Grid RowSpacing="0" ColumnDefinitions="*" RowDefinitions="Auto,Auto,*">
+
+        <!-- Fila 0: AppBar -->
+        <Grid Grid.Row="0" Style="{StaticResource AppBarStyle}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="56" />
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="56"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Icono de lupa -->
+            <ImageButton x:Name="SearchButton"
+                             Source="{AppThemeBinding Light='search.png', Dark='search_light.png'}"
+                             Grid.Column="0"
+                             BackgroundColor="Transparent"
+                             Margin="14"
+                             Clicked="OnSearchButtonClicked"
+                             IsVisible="True"/>
+
+            <!-- Icono de lupa aplicada -->
+            <ImageButton x:Name="SearchAppliedButton"
+                             Source="{AppThemeBinding Light='search_applied.png', Dark='search_applied_light.png'}"
+                             Grid.Column="0"
+                             BackgroundColor="Transparent"
+                             Margin="14"
+                             Clicked="OnSearchAppliedButtonClicked"
+                             IsVisible="False"/>
+
+            <!-- Título centrado -->
+            <Label Text="RutasMaui"
+                       Grid.Column="1"
+                       FontSize="Title"
+                       TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+            <!-- Icono de filtro -->
+            <ImageButton x:Name ="FilterButton"
+                             Source="{AppThemeBinding Light='filter.png', Dark='filter_light.png'}"
+                             Grid.Column="2"
+                             BackgroundColor="Transparent"
+                             Margin="14"
+                             Clicked="OnFilterButtonClicked"
+                             IsVisible="True"/>
+
+            <!-- Icono de filtro aplicado -->
+            <ImageButton x:Name ="FilterAppliedButton"
+                             Source="{AppThemeBinding Light='filter_applied.png', Dark='filter_applied_light.png'}"
+                             Grid.Column="2"
+                             BackgroundColor="Transparent"
+                             Margin="14"
+                             Clicked="OnFilterAppliedButtonClicked"
+                             IsVisible="False"/>
+        </Grid>
+
+        <!-- Fila 1: Barra de búsqueda -->
+        <Grid Grid.Row="1"
+              BackgroundColor="Transparent"
+              Padding="0">
+
+            <!-- Barra de búsqueda de rutas por ID -->
+            <Border x:Name="RutasSearchBarContainer"
+                    StrokeShape="RoundRectangle 28"
+                    StrokeThickness="0"
+                    Padding="0"
+                    Margin="16,16,16,0"
+                    IsVisible="False">
+
+                <SearchBar x:Name="RutasSearchBar"
+                       Placeholder="Busqueda de ruta por ID"
+                       PlaceholderColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Grey600}}"
+                       TextChanged="OnRutasSearchBarTextChanged"
+                       HorizontalOptions="Fill"
+                           HeightRequest="56"
+                       BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}"/>
+            </Border>
+
+            <!-- Barra de filtro por provincia -->
+            <Border x:Name="ProvinciasFilterBarContainer"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    StrokeShape="RoundRectangle 28"
+                    StrokeThickness="0"
+                    Padding="0"
+                    Margin="16,16,16,0"
+                    HeightRequest="56"
+                    IsVisible="False">
+
+                <Grid BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="56"/>
+                    </Grid.ColumnDefinitions>
+
+                    <SearchBar x:Name="ProvinciasFilterBar"
+                           Placeholder="Filtrar por provincia"
+                           PlaceholderColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Grey600}}"
+                           TextChanged="OnProvinciasFilterBarTextChanged"
+                           VerticalOptions="Center"/>
+
+                    <ImageButton x:Name ="ProvinceButton"
+                             Source="{AppThemeBinding Light='province.png', Dark='province_light.png'}"
+                             Grid.Column="1"
+                             BackgroundColor="Transparent"
+                             Margin="14"
+                             Clicked="OnProvinceButtonClicked"/>
+
+                </Grid>
+
+            </Border>
+
+            <!-- Barra de filtro por etiqueta -->
+            <Border x:Name="EtiquetasFilterBarContainer"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    StrokeShape="RoundRectangle 28"
+                    StrokeThickness="0"
+                    Padding="0"
+                    Margin="16,16,16,0"
+                    HeightRequest="56"
+                    IsVisible="False">
+
+                <Grid BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="56"/>
+                    </Grid.ColumnDefinitions>
+
+                    <SearchBar x:Name="EtiquetasFilterBar"
+                               Placeholder="Filtrar por etiqueta"
+                               PlaceholderColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Grey600}}"
+                               TextChanged="OnEtiquetaFilterBarTextChanged"
+                               HorizontalOptions="Fill"
+                               VerticalOptions="Center"/>
+
+                    <ImageButton x:Name ="TagButton"
+                                 Source="{AppThemeBinding Light='tag.png', Dark='tag_light.png'}"
+                                 Grid.Column="1"
+                                 BackgroundColor="Transparent"
+                                 Margin="14"
+                                 Clicked="OnTagButtonClicked"/>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+        <!-- Fila 2: Contenido principal (lista de rutas) -->
+        <Grid Grid.Row="2">
+            <CollectionView x:Name="RutasCollectionView" Margin="0" SelectionMode="Single" SelectionChanged="OnRutaSeleccionada">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Border StrokeShape="RoundRectangle 12" 
+                                Stroke="{AppThemeBinding Light=Outline, Dark=OutlineDark}"
+                                StrokeThickness="2"
+                                Margin="24,16,24,0">
+
+                            <Grid HeightRequest="72" BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="72"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Código de la elipse de dificultad-->
+                                <Ellipse WidthRequest="38"
+                                         HeightRequest="38"
+                                         Grid.Column="0"
+                                         HorizontalOptions="Center"
+                                         VerticalOptions="Center">
+
+                                    <!-- Color por defecto -->
+                                    <Ellipse.Fill>
+                                        <SolidColorBrush Color="Gray"/>
+                                    </Ellipse.Fill>
+
+                                    <!-- Triggers para cambiar el color según la dificultad -->
+                                    <Ellipse.Triggers>
+
+                                        <!-- Nivel fácil: verde -->
+                                        <DataTrigger TargetType="Ellipse"
+                                                     Binding="{Binding Dificultad}"
+                                                     Value="Facil">
+                                            <Setter Property="Fill">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="{StaticResource DificultyGreen}"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+
+                                        <!-- Nivel medio: amarillo -->
+                                        <DataTrigger TargetType="Ellipse"
+                                                     Binding="{Binding Dificultad}"
+                                                     Value="Media">
+                                            <Setter Property="Fill">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="{StaticResource DificultyYellow}"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+
+                                        <!-- Nivel difícil: rojo -->
+                                        <DataTrigger TargetType="Ellipse"
+                                                     Binding="{Binding Dificultad}"
+                                                     Value="Dificil">
+                                            <Setter Property="Fill">
+                                                <Setter.Value>
+                                                    <SolidColorBrush Color="{StaticResource DificultyRed}"/>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </DataTrigger>
+
+                                    </Ellipse.Triggers>
+
+                                </Ellipse>
+
+                                <!-- Nombre y provincia de la ruta -->
+                                <VerticalStackLayout Grid.Column="1"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="Start">
+
+                                    <Label Text="{Binding Nombre}"
+                                           FontSize="Medium"
+                                           FontAttributes="Bold"
+                                           TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                                    <Label Text="{Binding Provincia}"
+                                           FontSize="Small"
+                                           TextColor="{AppThemeBinding Light=Black, Dark=Whites}"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- Distancia en km de la ruta -->
+                                <Label Text="{Binding DistanciaKm, StringFormat='{}{0:F1} km'}"
+                                       FontSize="Small"
+                                       FontAttributes="Bold"
+                                       Grid.Column="2"
+                                       VerticalOptions="Center"
+                                       HorizontalOptions="Center"
+                                       TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

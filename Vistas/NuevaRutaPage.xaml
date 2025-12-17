@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="rutasMaui.Vistas.NuevaRutaPage"
+             Title="NuevaRutaPage">
+
+    <ScrollView>
+        <VerticalStackLayout VerticalOptions="Start">
+
+            <!-- AppBar -->
+            <Grid Style="{StaticResource AppBarStyle}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="56" />
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="56"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Text="RutasMaui"
+                       Grid.Column="1"
+                       FontSize="Title"
+                       TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- Formulario -->
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+                    StrokeThickness="2"
+                    Margin="24,16,24,0">
+
+                <VerticalStackLayout Padding="16"
+                                     Spacing="12"
+                                     BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+
+                    <Label Text="Nueva Ruta"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"
+                           HorizontalOptions="Center"/>
+
+                    <Entry x:Name="IdEntry"
+                           Placeholder="ID (único, número)"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="NombreEntry"
+                           Placeholder="Nombre de la ruta"/>
+
+                    <Picker x:Name="DificultadPicker"
+                            Title="Dificultad"/>
+
+                    <Entry x:Name="DistanciaEntry"
+                           Placeholder="Distancia (km)"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="DesnivelEntry"
+                           Placeholder="Desnivel positivo (m)"
+                           Keyboard="Numeric"/>
+
+                    <Entry x:Name="ProvinciaEntry"
+                           Placeholder="Provincia"/>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="¿Es circular?"
+                               VerticalOptions="Center"
+                               TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                        <Switch x:Name="CircularSwitch"
+                                HorizontalOptions="EndAndExpand"/>
+                    </HorizontalStackLayout>
+
+                    <DatePicker x:Name="FechaAperturaPicker"
+                                Format="dd/MM/yyyy"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Etiquetas -->
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+                    StrokeThickness="2"
+                    Margin="24,16,24,0">
+
+                <VerticalStackLayout Padding="16"
+                                     Spacing="12"
+                                     BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+
+                    <Label Text="Etiquetas"
+                           FontSize="Medium"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Entry x:Name="EtiquetaEntry"
+                               Placeholder="Añadir etiqueta (ej: bosque)"
+                               Grid.Column="0"/>
+
+                        <Button Text="Añadir"
+                                Grid.Column="1"
+                                Clicked="OnAddEtiquetaClicked"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"/>
+                    </Grid>
+
+                    <ScrollView Orientation="Horizontal" HeightRequest="56">
+                        <HorizontalStackLayout x:Name="EtiquetasLayout"
+                                               Spacing="8"
+                                               Padding="0"
+                                               VerticalOptions="Center"
+                                               BindableLayout.ItemsSource="{Binding EtiquetasTemp}">
+
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border StrokeShape="RoundRectangle 20"
+                                            Margin="0,8"
+                                            Padding="16,0"
+                                            BackgroundColor="{StaticResource PrimaryDark}">
+                                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                                            <Label Text="{Binding}"
+                                                   FontSize="Small"
+                                                   FontAttributes="Bold"
+                                                   TextColor="Black"
+                                                   VerticalOptions="Center"/>
+                                            <Button Text="X"
+                                                    Padding="0"
+                                                    WidthRequest="28"
+                                                    HeightRequest="28"
+                                                    Clicked="OnRemoveEtiquetaClicked"
+                                                    CommandParameter="{Binding}"
+                                                    BackgroundColor="Transparent"
+                                                    TextColor="Black"
+                                                    FontAttributes="Bold"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+
+                        </HorizontalStackLayout>
+                    </ScrollView>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Acciones -->
+            <Border StrokeShape="RoundRectangle 12"
+                    Stroke="{AppThemeBinding Light={StaticResource Outline}, Dark={StaticResource OutlineDark}}"
+                    StrokeThickness="2"
+                    Margin="24,16,24,24">
+
+                <VerticalStackLayout Padding="16"
+                                     Spacing="12"
+                                     BackgroundColor="{AppThemeBinding Light={StaticResource SecondaryContainer}, Dark={StaticResource SecondaryContainerDark}}">
+
+                    <Button Text="Guardar Ruta"
+                            Clicked="OnGuardarRutaClicked"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold"/>
+
+                    <Button Text="Limpiar"
+                            Clicked="OnLimpiarClicked"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource ModifyContainer}, Dark={StaticResource ModifyContainerDark}}"
+                            TextColor="White"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
